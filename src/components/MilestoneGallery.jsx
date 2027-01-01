@@ -15,6 +15,7 @@ export function MilestoneGallery({ items, onOpenImage }) {
         onClick={(event) => onOpenImage(active, event.currentTarget)}
       >
         <img
+          key={active.id}
           className="pf-gallery-image"
           src={image.src}
           srcSet={image.srcSet}

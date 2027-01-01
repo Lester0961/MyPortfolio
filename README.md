@@ -8,11 +8,25 @@ A personal portfolio for John Lester Dematera, a web systems developer and Compu
 
 - SISP and ARIA lead the selected work as a shared BSCS thesis at Regis Marie College.
 - The thesis gallery shows the public portal, bookbind submission, and bound thesis cover with accurate captions.
-- ScholarMatch PH, Vertica, PLWM Church CMS, RMC Grade System, and AuraHub have focused project stories and appropriate academic/private-project context.
+- ScholarMatch PH, Vertica, PLWM-MCC Church Platform, Crunchify, RMC Grade System, and AuraHub have focused project stories and appropriate academic/private-project context.
 - A current public resume, experience and education timeline, TESDA credential viewer, and professional contact paths are available directly.
 - Day/night themes, a responsive portrait frame, capability exploration, and image/project dialogs invite further reading.
 
 The page uses natural scrolling, readable typography, native dialogs, visible keyboard focus, and reduced-motion behavior. Full images load when requested; responsive WebP assets reserve their dimensions. Fonts are self-hosted. The contact action opens an email draft, and Copy email provides a selectable-text fallback when clipboard access is unavailable.
+
+## The 3D desk
+
+The hero is a React Three Fiber scene in `src/components/DeskScene`: Rapier gravity and collisions, soft shadows, custom GLSL for the monitor and coffee steam, and a scroll-linked camera. All models and textures are built in code. It loads after the page text, pauses off screen, and is replaced by a still image for reduced motion or when WebGL 2 is unavailable. Units are 1 = 10 cm.
+
+After changing the scene, refresh the still images in `assets/desk`.
+
+## Public resume
+
+The PDF is built from `scripts/public-resume.typ` with [Typst](https://typst.app) and deliberately has no phone number, street address or references.
+
+```powershell
+typst compile --root . scripts/public-resume.typ assets/resume/John_Lester_Dematera_Resume_Public.pdf
+```
 
 ## Local development
 
@@ -47,7 +61,7 @@ assets/
 public/            Share image and distributed font licenses
 scripts/           Source verification
 src/
-  components/      Page sections, controls, and native dialogs
+  components/      Page sections, controls, native dialogs, and the 3D desk
   content/         Profile, projects, journey, links, and media
   hooks/           Theme and motion preferences
   styles/          Fonts, tokens, base rules, layout, and components

@@ -57,10 +57,10 @@
 
 .pf-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   align-items: center;
-  gap: 72px;
-  padding-block: 72px 64px;
+  gap: 32px;
+  padding-block: 56px 48px;
 }
 
 .pf-hero > *,
@@ -90,8 +90,8 @@
 
 .pf-portrait-wrap {
   width: 100%;
-  max-width: 360px;
-  justify-self: center;
+  max-width: 320px;
+  margin-bottom: 32px;
 }
 
 .pf-section-top {

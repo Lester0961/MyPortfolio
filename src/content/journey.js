@@ -16,15 +16,15 @@ export const experience = [
   },
   {
     id: "plwm",
-    period: "January 2026 - Present",
-    title: "Volunteer Frontend Developer",
+    period: "March 2026 - Present",
+    title: "Volunteer Full Stack Engineer",
     organization: "PLWM Manila Central Church",
     description:
-      "Developing and maintaining responsive, role-based interfaces for a private church management system.",
+      "Designing, developing, deploying, and maintaining the church management and attendance platform from end to end.",
     highlights: [
-      "Build pages, forms, navigation, and reusable frontend components.",
-      "Support API integration, debugging, testing, and documentation.",
-      "Coordinate with the team on updates and deployment of the live system.",
+      "Cover frontend, backend APIs, database, authentication, testing, and documentation.",
+      "Build role-based administration, member records, and offline-capable event check-in.",
+      "Add QR codes and downloadable PowerPoint reports for church staff and members.",
     ],
   },
   {
@@ -44,11 +44,11 @@ export const experience = [
 export const education = [
   {
     id: "rmc",
-    period: "Expected December 2026",
+    period: "Expected March 2027",
     title: "Bachelor of Science in Computer Science",
     organization: "Regis Marie College",
     description:
-      "Transferred from STI for third- and fourth-year trimester studies. SISP is our BSCS thesis project, with graduation expected in December 2026.",
+      "Transferred from STI for third- and fourth-year trimester studies. SISP is our BSCS thesis project, with graduation expected in March 2027.",
   },
   {
     id: "sti",

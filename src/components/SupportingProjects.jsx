@@ -3,8 +3,14 @@ import {
   Buildings,
   GraduationCap,
   MusicNote,
+  Storefront,
 } from "@phosphor-icons/react";
-const icons = { plwm: Buildings, rmc: GraduationCap, aurahub: MusicNote };
+const icons = {
+  plwm: Buildings,
+  crunchify: Storefront,
+  rmc: GraduationCap,
+  aurahub: MusicNote,
+};
 
 export function SupportingProjects({ projects, onOpen }) {
   return (

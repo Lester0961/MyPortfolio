@@ -39,8 +39,6 @@ for (const file of runtime) {
     if (![target, target + ".js", target + ".jsx"].some(existsSync))
       errors.push(`Unresolved local reference in ${file}: ${reference}`);
   }
-  if (/from\s*["'](?:gsap|three)(?:\/|["'])/.test(source))
-    errors.push(`Retired visual dependency remains in ${file}`);
   if (
     /sisp-theta|Resume-BxnAlh3s|drive-source|docs\.google\.com\/document/.test(
       source,
@@ -63,6 +61,8 @@ const required = [
   "assets/fonts/inter-latin-variable.woff2",
   "assets/fonts/newsreader-latin-variable.woff2",
   "assets/fonts/newsreader-italic-latin-variable.woff2",
+  "assets/desk/desk-light.webp",
+  "assets/desk/desk-dark.webp",
   "public/social-preview.png",
   "public/licenses/Inter-OFL.txt",
   "public/licenses/Newsreader-OFL.txt",
@@ -74,10 +74,19 @@ const pdf = readFileSync(
 );
 if (!pdf.subarray(0, 5).equals(Buffer.from("%PDF-")))
   errors.push("Public resume is not a PDF.");
-const manifest = JSON.parse(readFileSync(resolve("package.json"), "utf8"));
-for (const dependency of ["gsap", "three"])
-  if (manifest.dependencies?.[dependency])
-    errors.push(`Unused dependency remains: ${dependency}`);
+const published = [
+  ...runtime,
+  resolve("index.html"),
+  resolve("scripts/public-resume.typ"),
+];
+for (const file of published) {
+  const source = readFileSync(file, "utf8");
+  if (/December 2026|johnlesterdematera0961|Volunteer Frontend/i.test(source))
+    errors.push(`Outdated career detail in ${file}`);
+  // The public site and resume never carry phone numbers or references.
+  if (/(?:\+63|0)9\d{2}[ -]?\d{3}[ -]?\d{4}|contact references/i.test(source))
+    errors.push(`Private resume detail in ${file}`);
+}
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);

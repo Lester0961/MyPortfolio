@@ -9,6 +9,9 @@ import {
 import { thesisGallery } from "./content/milestones";
 import { experience, education, certification } from "./content/journey";
 import { useTheme } from "./hooks/useTheme";
+import { useMotionPreference } from "./hooks/useMotionPreference";
+import { useSectionMotion } from "./hooks/useSectionMotion";
+import { PortraitScene } from "./components/PortraitScene";
 import { SiteHeader } from "./components/SiteHeader";
 import { Hero } from "./components/Hero";
 import { ThesisFeature } from "./components/ThesisFeature";
@@ -32,6 +35,7 @@ const allProjects = [
 export default function App() {
   const { theme, toggleTheme } = useTheme();
   const [dialog, setDialog] = useState(null);
+  useSectionMotion(useMotionPreference());
   const closeDialog = useCallback(() => setDialog(null), []);
   const openProject = useCallback(
     (payload, trigger) => setDialog({ kind: "project", payload, trigger }),
@@ -50,7 +54,7 @@ export default function App() {
       <div className="pf-screen">
         <SiteHeader theme={theme} onToggleTheme={toggleTheme} />
         <main id="main-content" tabIndex={-1}>
-          <Hero profile={profile} />
+          <Hero profile={profile} theme={theme} />
           <section
             className="pf-work"
             id="projects"
@@ -95,6 +99,7 @@ export default function App() {
             aria-label="About Lester and his journey"
           >
             <div>
+              <PortraitScene profile={profile} />
               <p className="pf-eyebrow">How I work</p>
               <h2>
                 Connecting the pieces.

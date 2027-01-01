@@ -635,7 +635,7 @@
 
 .pf-supporting-projects > div {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -1165,5 +1165,72 @@ a.pf-supporting-card {
   .pf-dialog::backdrop {
     background: Canvas;
     opacity: 0.7;
+  }
+}
+
+.pf-desk {
+  min-width: 0;
+}
+
+.pf-desk-view {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 8 / 7;
+}
+
+.pf-desk-still,
+.pf-desk-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pf-desk-still {
+  object-fit: contain;
+  transition: opacity 400ms;
+}
+
+.pf-desk-still.is-hidden {
+  opacity: 0;
+}
+
+.pf-desk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.pf-desk-bar .pf-meta {
+  margin: 0;
+}
+
+.pf-gallery-image {
+  animation: pf-gallery-in 500ms ease-out;
+}
+
+@keyframes pf-gallery-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-9deg) scale(0.97);
+  }
+}
+
+.pf-project-select:hover {
+  transform: perspective(900px) rotateX(2deg) translateY(-4px);
+  box-shadow: var(--pf-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-desk-still,
+  .pf-gallery-image {
+    animation: none;
+    transition: none;
+  }
+
+  .pf-project-select:hover {
+    transform: none;
   }
 }

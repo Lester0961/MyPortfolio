@@ -116,30 +116,64 @@ export const selectedProjects = [
 export const supportingProjects = [
   {
     id: "plwm",
-    name: "PLWM Church CMS",
+    name: "PLWM-MCC Church Platform",
     eyebrow: "Community volunteer work",
     description:
-      "Responsive, role-based interfaces for a private church administration system.",
-    status: "Private community system",
-    role: "Volunteer frontend contribution",
-    stack: ["React", "Node.js", "Supabase", "Tailwind"],
+      "A church management and attendance platform with member records, events, check-in, and a member portal.",
+    status: "Live community system",
+    role: "Volunteer full stack engineer",
+    stack: ["Next.js", "React", "TypeScript", "Node.js", "Go", "Supabase"],
     collaborators: [],
     context:
-      "PLWM Manila Central Church uses a custom system for member records, events, ministry content, giving, and staff workflows.",
+      "PLWM Manila Central Church uses a custom platform for member records, events, ministry content, giving workflows, and attendance.",
     contribution:
-      "I develop and maintain frontend pages, forms, navigation, and reusable components, and support API integration, debugging, documentation, and deployment with the team.",
+      "I design, develop, deploy, and maintain the platform end to end, covering frontend, backend APIs, database, authentication, testing, and documentation.",
     decisions: [
       {
-        title: "Design around staff tasks",
-        text: "Keep record-handling and administrative navigation understandable across role-based pages.",
+        title: "Keep check-in working at events",
+        text: "Support offline-capable attendance check-in with QR codes.",
       },
       {
-        title: "Maintain a consistent frontend",
-        text: "Reuse interface components and support responsive layouts as workflows are refined.",
+        title: "Give each role its own workspace",
+        text: "Provide role-based administration, member records, and a member portal, with a separate status site.",
+      },
+      {
+        title: "Make reports ready to present",
+        text: "Let church staff download PowerPoint reports.",
       },
     ],
     outcome:
-      "An ongoing volunteer frontend contribution to a live private administration system supporting church staff and ministry workflows.",
+      "A deployed church platform that I continue to maintain as a volunteer.",
+    liveUrl: "https://mcc.plwm.app",
+    image: null,
+  },
+  {
+    id: "crunchify",
+    name: "Crunchify Wholesale",
+    eyebrow: "Trial project",
+    description:
+      "A wholesale product catalog with inquiry forms, email notifications, and a staff inbox.",
+    status: "Deployed trial project",
+    role: "Web development and deployment",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
+    collaborators: [],
+    context:
+      "A trial website for presenting wholesale products and collecting wholesale and media inquiries.",
+    contribution:
+      "I built and deployed the catalog, the inquiry forms, email notifications, and the staff inbox.",
+    decisions: [
+      {
+        title: "Separate inquiry paths",
+        text: "Give wholesale and media inquiries their own forms.",
+      },
+      {
+        title: "Make follow-up trackable",
+        text: "Let staff search inquiries, track their status, and add notes.",
+      },
+    ],
+    outcome: "A deployed product catalog with a working inquiry workflow.",
+    liveUrl: "https://crunchify.vercel.app",
+    githubUrl: "https://github.com/Lester0961/crunchify-trial",
     image: null,
   },
   {
@@ -226,12 +260,13 @@ export const capabilities = [
     tools: [
       "NestJS",
       "FastAPI",
+      "Go",
       "REST APIs",
       "PostgreSQL",
       "pgvector",
       "LLM APIs",
     ],
-    projectIds: ["sisp", "srs", "vertica"],
+    projectIds: ["sisp", "srs", "vertica", "plwm"],
   },
   {
     id: "delivery",
@@ -242,10 +277,11 @@ export const capabilities = [
       "Git / GitHub",
       "Vercel",
       "Render",
+      "Vitest / Playwright",
       "SQL",
       "Documentation",
       "Troubleshooting",
     ],
-    projectIds: ["sisp", "vertica", "plwm", "rmc"],
+    projectIds: ["sisp", "vertica", "plwm", "crunchify", "rmc"],
   },
 ];

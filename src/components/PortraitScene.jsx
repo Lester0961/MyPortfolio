@@ -47,7 +47,7 @@ export function PortraitScene({ profile }) {
             width={image.width}
             height={image.height}
             alt={profile.name}
-            fetchPriority="high"
+            loading="lazy"
           />
         </div>
         <div className="pf-photo-back" id="portrait-biography" hidden={!open}>
@@ -58,8 +58,8 @@ export function PortraitScene({ profile }) {
             <em>real projects.</em>
           </h2>
           <p>
-            Independent web systems, volunteer frontend work with PLWM, and a
-            recent PCPLAY internship.
+            Independent web systems, full stack volunteer work with PLWM, and a
+            PCPLAY internship.
           </p>
           <p>I enjoy connecting technical work with the people who use it.</p>
         </div>
