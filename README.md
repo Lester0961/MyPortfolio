@@ -22,11 +22,7 @@ After changing the scene, refresh the still images in `assets/desk`.
 
 ## Public resume
 
-The PDF is built from `scripts/public-resume.typ` with [Typst](https://typst.app) and deliberately has no phone number, street address or references.
-
-```powershell
-typst compile --root . scripts/public-resume.typ assets/resume/John_Lester_Dematera_Resume_Public.pdf
-```
+`assets/resume/John_Lester_Dematera_Resume_Public.pdf` is the current resume with the phone number, street address and references redacted. Never commit the unredacted original.
 
 ## Local development
 

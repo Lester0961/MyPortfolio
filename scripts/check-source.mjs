@@ -77,7 +77,6 @@ if (!pdf.subarray(0, 5).equals(Buffer.from("%PDF-")))
 const published = [
   ...runtime,
   resolve("index.html"),
-  resolve("scripts/public-resume.typ"),
 ];
 for (const file of published) {
   const source = readFileSync(file, "utf8");
