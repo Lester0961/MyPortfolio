@@ -11,7 +11,7 @@
 
 Web Systems Developer | IT & Technical Support \
 Las Piñas, Philippines | #link("mailto:johnlesterdmtr.dev@gmail.com")[johnlesterdmtr.dev\@gmail.com] \
-#link("https://github.com/Lester0961")[github.com/Lester0961] | #link("https://www.linkedin.com/in/johnlester21/")[linkedin.com/in/johnlester21] | #link("https://lester0961.vercel.app")[lester0961.vercel.app]
+#link("https://github.com/Lester0961")[github.com/Lester0961] | #link("https://www.linkedin.com/in/johnlester21/")[linkedin.com/in/johnlester21] | #link("https://lesterdev.me")[lesterdev.me]
 
 = Profile
 Computer Science student and TESDA NC II holder with freelance and hands-on experience in web system development, technical sales, customer support, documentation, PC assembly, and troubleshooting. Builds and deploys database-backed applications and uses AI-assisted development workflows across modern frontend, backend, cloud, and LLM technologies.

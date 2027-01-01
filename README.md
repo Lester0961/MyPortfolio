@@ -2,7 +2,7 @@
 
 A personal portfolio for John Lester Dematera, a web systems developer and Computer Science student based in Las Piñas, Philippines.
 
-[Live portfolio](https://lester0961.vercel.app/) · [GitHub](https://github.com/Lester0961) · [LinkedIn](https://www.linkedin.com/in/johnlester21/)
+[Live portfolio](https://lesterdev.me/) · [GitHub](https://github.com/Lester0961) · [LinkedIn](https://www.linkedin.com/in/johnlester21/)
 
 ## The portfolio
 
