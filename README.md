@@ -1,93 +1,65 @@
 # John Lester Dematera Portfolio
 
-A cinematic developer portfolio built around real systems, real project captures, and intentionally dramatic motion.
+A personal portfolio for John Lester Dematera, a web systems developer and Computer Science student based in Las Piñas, Philippines.
 
-Live site: [lester0961.vercel.app](https://lester0961.vercel.app)
+[Live portfolio](https://lester0961.vercel.app/) · [GitHub](https://github.com/Lester0961) · [LinkedIn](https://www.linkedin.com/in/johnlester21/)
 
-## Experience
+## The portfolio
 
-The site presents John Lester as a frontend developer and system builder through a long-form, scroll-directed narrative:
+- SISP and ARIA lead the selected work as a shared BSCS thesis at Regis Marie College.
+- The thesis gallery shows the public portal, bookbind submission, and bound thesis cover with accurate captions.
+- ScholarMatch PH, Vertica, PLWM Church CMS, RMC Grade System, and AuraHub have focused project stories and appropriate academic/private-project context.
+- A current public resume, experience and education timeline, TESDA credential viewer, and professional contact paths are available directly.
+- Day/night themes, a responsive portrait frame, capability exploration, and image/project dialogs invite further reading.
 
-- A layered hero with generated cinematic artwork, a live Three.js system, project planes, and pointer depth
-- Full-screen project scenes using real captures from SISP, SRS, and Vertica
-- GSAP scroll choreography, SplitText reveals, Flip transitions, magnetic controls, orbital links, and a credential scanner
-- Expandable case studies and a live GitHub profile panel with a resilient fallback
-- Preserved resume, credential, contact, social, and project destinations
-- Keyboard support, semantic sections, native dialogs, reduced-motion behavior, and responsive layouts
-
-## Stack
-
-- React 19 and Vite 8
-- GSAP with ScrollTrigger, SplitText, and Flip
-- Three.js for the hero system
-- Phosphor Icons
-- Custom CSS design system
-
-No environment variables are required. The GitHub panel reads only public profile information.
+The page uses natural scrolling, readable typography, native dialogs, visible keyboard focus, and reduced-motion behavior. Full images load when requested; responsive WebP assets reserve their dimensions. Fonts are self-hosted. The contact action opens an email draft, and Copy email provides a selectable-text fallback when clipboard access is unavailable.
 
 ## Local development
 
+Requires Node.js compatible with Vite 8 (Node 20.19+ or 22.12+).
+
 ```powershell
-npm install
+npm ci
 npm run dev
 ```
 
-Open the URL shown by Vite, normally `http://localhost:5173`.
+Open the address printed by Vite, normally `http://localhost:5173`. No environment variables or service credentials are required.
 
-## Verification
+## Checks and production preview
 
 ```powershell
 npm run check
-```
-
-This runs the source guard and a production build. The source guard verifies the required section anchors, essential assets, motion constraints, and typography rule used by the page.
-
-For a production preview:
-
-```powershell
-npm run build
 npm run preview
 ```
 
-## Project structure
+`check` validates source anchors, local asset/import references, current resume routing, and essential files, then builds the production bundle. Browser review should cover both themes, keyboard navigation, dialogs, photo selection, clipboard feedback, and mobile widths.
+
+## Structure
 
 ```text
-portfolio/
-|-- assets/
-|   |-- images/        # Profile and generated hero artwork
-|   |-- projects/      # Real project captures
-|   |-- resume/        # Downloadable resume
-|   `-- certificates/  # Credential proof
-|-- scripts/           # Lightweight source verification
-|-- src/
-|   |-- components/    # Three.js visual system
-|   |-- App.jsx        # Page structure and GSAP choreography
-|   |-- data.js        # Portfolio content and destinations
-|   `-- styles.css     # Design system and responsive behavior
-|-- index.html
-|-- package.json
-`-- vite.config.js
+assets/
+  fonts/           Self-hosted typefaces and license notices
+  images/          Responsive portrait
+  projects/        Actual application captures
+  thesis/          Submission and bound-volume photographs
+  certificates/    Credential proof
+  resume/          Current public resume PDF
+public/            Share image and distributed font licenses
+scripts/           Source verification
+src/
+  components/      Page sections, controls, and native dialogs
+  content/         Profile, projects, journey, links, and media
+  hooks/           Theme and motion preferences
+  styles/          Fonts, tokens, base rules, layout, and components
+  App.jsx          Page composition
 ```
+
+Personal source documents, old design references, and working reports stay outside the shipped site. Content is centralized in `src/content`; all resume actions share one public PDF asset.
 
 ## Deployment
 
-Vercel can deploy this as a standard Vite project. Use `npm run build` as the build command and `dist` as the output directory if those values are not detected automatically.
-
-## Accessibility and performance
-
-- `prefers-reduced-motion` removes nonessential motion and disables the WebGL scene
-- Interactive elements keep visible focus states and semantic labels
-- The Three.js experience is loaded as a separate on-demand bundle
-- Project images declare dimensions and are deferred outside the hero
-
-## Author
-
-John Lester Dematera
-
-- [GitHub](https://github.com/Lester0961)
-- [LinkedIn](https://www.linkedin.com/in/johnlester21/)
-- [Email](mailto:johnlesterdematera0961@gmail.com)
+Use Vercel's Vite preset, `npm run build`, and `dist` as the output directory. The canonical URL and social metadata are set in `index.html`. This project is a static client application with no backend or authentication service.
 
 ## License
 
-Licensed under the [MIT License](LICENSE).
+The project uses the [MIT License](LICENSE). Inter and Newsreader are licensed under the SIL Open Font License; notices accompany the fonts in `assets/fonts` and `public/licenses`.

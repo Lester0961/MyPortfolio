@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light;
+  --pf-bg: #f8f7f2;
+  --pf-ink: #28382e;
+  --pf-soft: #626b61;
+  --pf-panel: #edeedf;
+  --pf-surface: #fdfcf8;
+  --pf-line: #d9ddcf;
+  --pf-accent: #50674c;
+  --pf-button: #344b36;
+  --pf-button-ink: #f9faf4;
+  --pf-round: 22px;
+  --pf-font-body:
+    "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --pf-font-heading: "Newsreader", Georgia, "Times New Roman", serif;
+  --pf-container: 1120px;
+  --pf-header-height: 88px;
+  --pf-shadow: 0 18px 48px rgb(40 56 46 / 8%);
+  --pf-dialog-shadow: 0 24px 90px rgb(14 24 18 / 20%);
+  --pf-overlay: rgb(16 24 18 / 64%);
+  --pf-feedback-time: 160ms;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --pf-bg: #1b2420;
+  --pf-ink: #edf0e8;
+  --pf-soft: #b4c0b3;
+  --pf-panel: #27352b;
+  --pf-surface: #222e26;
+  --pf-line: #435046;
+  --pf-accent: #bad0a7;
+  --pf-button: #c1d4ad;
+  --pf-button-ink: #1d2b20;
+  --pf-shadow: 0 18px 48px rgb(0 0 0 / 16%);
+  --pf-dialog-shadow: 0 24px 90px rgb(0 0 0 / 38%);
+  --pf-overlay: rgb(8 14 10 / 76%);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    color-scheme: dark;
+    --pf-bg: #1b2420;
+    --pf-ink: #edf0e8;
+    --pf-soft: #b4c0b3;
+    --pf-panel: #27352b;
+    --pf-surface: #222e26;
+    --pf-line: #435046;
+    --pf-accent: #bad0a7;
+    --pf-button: #c1d4ad;
+    --pf-button-ink: #1d2b20;
+    --pf-shadow: 0 18px 48px rgb(0 0 0 / 16%);
+    --pf-dialog-shadow: 0 24px 90px rgb(0 0 0 / 38%);
+    --pf-overlay: rgb(8 14 10 / 76%);
+  }
+}

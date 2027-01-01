@@ -3,28 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>John Lester Dematera - Frontend Developer and System Builder</title>
+    <title>John Lester Dematera | Web Systems Developer</title>
     <meta
       name="description"
-      content="Portfolio of John Lester Dematera, a frontend developer and system builder creating practical web products for schools, churches, and local communities."
+      content="John Lester Dematera is a web systems developer in Las Piñas, Philippines. Explore his SISP BSCS thesis, community work, and practical web and mobile projects."
     />
     <meta name="author" content="John Lester Dematera" />
-    <meta name="theme-color" content="#07101d" />
-    <meta property="og:title" content="John Lester Dematera - Frontend Developer and System Builder" />
+    <meta name="theme-color" content="#f8f7f2" />
+    <meta
+      property="og:title"
+      content="John Lester Dematera | Web Systems Developer"
+    />
     <meta
       property="og:description"
-      content="Practical frontend systems, connected products, and deployed applications built for real communities."
+      content="Useful systems. Built with care. Selected web projects, the SISP BSCS thesis, and community work by John Lester Dematera."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://lester0961.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://lester0961.vercel.app/social-preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="John Lester Dematera - Useful systems. Built with care."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://lester0961.vercel.app/" />
+    <script>
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem("lester-theme");
+        } catch {}
+        if (theme !== "light" && theme !== "dark") theme = "light";
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        document.querySelector('meta[name="theme-color"]').content =
+          theme === "dark" ? "#1b2420" : "#f8f7f2";
+      })();
+    </script>
     <link
       rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%235570ff'/><text x='16' y='21' text-anchor='middle' fill='%23f4f7fb' font-family='system-ui' font-size='12' font-weight='800'>JL</text></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23344b36'/><text x='16' y='21' text-anchor='middle' fill='%23f8f7f2' font-family='system-ui' font-size='12' font-weight='700'>JL</text></svg>"
     />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div id="root"></div>
+    <noscript
+      ><p>
+        John Lester Dematera - Web systems developer. Explore my work on
+        <a href="https://github.com/Lester0961">GitHub</a> or
+        <a href="mailto:johnlesterdematera0961@gmail.com">write an email</a>.
+      </p></noscript
+    >
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

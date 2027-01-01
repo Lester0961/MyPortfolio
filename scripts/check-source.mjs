@@ -1,45 +1,87 @@
-import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, extname, resolve } from "node:path";
 
-const files = ["index.html", "src/App.jsx", "src/data.js", "src/styles.css"];
-const requiredIds = ["about", "projects", "skills", "experience", "certifications", "contact"];
 const errors = [];
-
-for (const file of files) {
-  const path = resolve(file);
-  if (!existsSync(path)) {
-    errors.push(`Missing required source file: ${file}`);
-    continue;
-  }
-  const source = readFileSync(path, "utf8");
-  if (/[—–]/u.test(source)) errors.push(`${file} contains a forbidden long dash character.`);
-  if (/window\.addEventListener\(["']scroll["']/u.test(source)) {
-    errors.push(`${file} uses a direct window scroll listener.`);
-  }
+function walk(directory) {
+  return readdirSync(directory).flatMap((entry) => {
+    const path = resolve(directory, entry);
+    return statSync(path).isDirectory() ? walk(path) : [path];
+  });
 }
-
-const appSource = readFileSync(resolve("src/App.jsx"), "utf8");
-for (const id of requiredIds) {
-  if (!appSource.includes(`id="${id}"`)) errors.push(`Missing preserved section anchor: #${id}`);
+const runtime = walk(resolve("src")).filter((file) =>
+  [".js", ".jsx", ".css"].includes(extname(file)),
+);
+const jsx = runtime
+  .filter((file) => extname(file) === ".jsx")
+  .map((file) => readFileSync(file, "utf8"))
+  .join("\n");
+for (const id of [
+  "main-content",
+  "about",
+  "projects",
+  "about-story",
+  "skills",
+  "experience",
+  "certifications",
+  "contact",
+]) {
+  if (!jsx.includes(`id="${id}"`))
+    errors.push(`Missing section anchor: #${id}`);
 }
-
-const requiredAssets = [
-  "assets/images/profile.png",
-  "assets/images/systems-engine.jpg",
-  "assets/projects/srs.png",
-  "assets/projects/sisp.png",
-  "assets/projects/vertica-deployed-hero.png",
-  "assets/certificates/Screenshot 2026-06-08 213045.png",
-  "assets/resume/John_Lester_Dematera_Resume.pdf",
+for (const file of runtime) {
+  const source = readFileSync(file, "utf8");
+  const references = [
+    ...source.matchAll(/(?:from\s*|import\s*)(["'])(\.[^"']+)\1/g),
+    ...source.matchAll(/url\(\s*["']?(\.[^"')]+)["']?\s*\)/g),
+  ].map((match) => match[2] || match[1]);
+  for (const reference of references) {
+    const target = resolve(dirname(file), reference.split("?")[0]);
+    if (![target, target + ".js", target + ".jsx"].some(existsSync))
+      errors.push(`Unresolved local reference in ${file}: ${reference}`);
+  }
+  if (/from\s*["'](?:gsap|three)(?:\/|["'])/.test(source))
+    errors.push(`Retired visual dependency remains in ${file}`);
+  if (
+    /sisp-theta|Resume-BxnAlh3s|drive-source|docs\.google\.com\/document/.test(
+      source,
+    )
+  )
+    errors.push(`Outdated or private source destination in ${file}`);
+}
+const required = [
+  "index.html",
+  "src/App.jsx",
+  "src/main.jsx",
+  "src/content/media.js",
+  "assets/resume/John_Lester_Dematera_Resume_Public.pdf",
+  "assets/images/portrait-360.webp",
+  "assets/images/portrait-720.webp",
+  "assets/thesis/submission-720.webp",
+  "assets/thesis/submission-1080.webp",
+  "assets/thesis/bound-720.webp",
+  "assets/thesis/bound-1440.webp",
+  "assets/fonts/inter-latin-variable.woff2",
+  "assets/fonts/newsreader-latin-variable.woff2",
+  "assets/fonts/newsreader-italic-latin-variable.woff2",
+  "public/social-preview.png",
+  "public/licenses/Inter-OFL.txt",
+  "public/licenses/Newsreader-OFL.txt",
 ];
-
-for (const asset of requiredAssets) {
-  if (!existsSync(resolve(asset))) errors.push(`Missing required asset: ${asset}`);
-}
-
-if (errors.length > 0) {
+for (const file of required)
+  if (!existsSync(resolve(file))) errors.push(`Missing required file: ${file}`);
+const pdf = readFileSync(
+  resolve("assets/resume/John_Lester_Dematera_Resume_Public.pdf"),
+);
+if (!pdf.subarray(0, 5).equals(Buffer.from("%PDF-")))
+  errors.push("Public resume is not a PDF.");
+const manifest = JSON.parse(readFileSync(resolve("package.json"), "utf8"));
+for (const dependency of ["gsap", "three"])
+  if (manifest.dependencies?.[dependency])
+    errors.push(`Unused dependency remains: ${dependency}`);
+if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-
-console.log(`Source checks passed for ${files.length} files and ${requiredAssets.length} assets.`);
+console.log(
+  `Source checks passed for ${runtime.length} runtime files and ${required.length} essential files.`,
+);
