@@ -5,15 +5,15 @@
   "outputDirectory": "dist",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "lester0961.vercel.app" }],
-      "destination": "https://lesterdev.me/:path*",
+      "destination": "https://lesterdev.me/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.lesterdev.me" }],
-      "destination": "https://lesterdev.me/:path*",
+      "destination": "https://lesterdev.me/$1",
       "permanent": true
     }
   ]
